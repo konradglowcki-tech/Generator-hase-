@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<title>Generator Haseł</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: linear-gradient(135deg, #4facfe, #00f2fe);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        margin: 0;
+    }
+
+    .container {
+        background: white;
+        padding: 25px;
+        border-radius: 12px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        width: 320px;
+        text-align: center;
+    }
+
+    h1 {
+        margin-bottom: 15px;
+    }
+
+    input[type="number"] {
+        width: 60px;
+        padding: 5px;
+        margin-bottom: 10px;
+    }
+
+    .options {
+        text-align: left;
+        margin: 10px 0;
+    }
+
+    button {
+        margin-top: 10px;
+        padding: 10px;
+        width: 100%;
+        border: none;
+        background: #4facfe;
+        color: white;
+        font-size: 16px;
+        border-radius: 8px;
+        cursor: pointer;
+    }
+
+    button:hover {
+        background: #007bff;
+    }
+
+    #password {
+        margin-top: 15px;
+        padding: 10px;
+        background: #f1f1f1;
+        border-radius: 8px;
+        word-break: break-all;
+    }
+
+    .copy-btn {
+        background: #28a745;
+    }
+
+    .copy-btn:hover {
+        background: #218838;
+    }
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h1>🔐 Generator Hasła</h1>
+
+    <label>Długość:</label><br>
+    <input type="number" id="length" min="4" max="50" value="12">
+
+    <div class="options">
+        <label><input type="checkbox" id="lowercase" checked> małe litery</label><br>
+        <label><input type="checkbox" id="uppercase" checked> duże litery</label><br>
+        <label><input type="checkbox" id="numbers" checked> cyfry</label><br>
+        <label><input type="checkbox" id="symbols"> znaki specjalne</label>
+    </div>
+
+    <button onclick="generatePassword()">Generuj hasło</button>
+
+    <div id="password">Twoje hasło pojawi się tutaj</div>
+
+    <button class="copy-btn" onclick="copyPassword()">Kopiuj</button>
+</div>
+
+<script>
+function generatePassword() {
+    const length = document.getElementById("length").value;
+    const hasLower = document.getElementById("lowercase").checked;
+    const hasUpper = document.getElementById("uppercase").checked;
+    const hasNumbers = document.getElementById("numbers").checked;
+    const hasSymbols = document.getElementById("symbols").checked;
+
+    const lower = "abcdefghijklmnopqrstuvwxyz";
+    const upper = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+    const numbers = "0123456789";
+    const symbols = "!@#$%^&*()_+[]{}<>?";
+
+    let chars = "";
+
+    if (hasLower) chars += lower;
+    if (hasUpper) chars += upper;
+    if (hasNumbers) chars += numbers;
+    if (hasSymbols) chars += symbols;
+
+    if (chars === "") {
+        alert("Wybierz przynajmniej jedną opcję!");
+        return;
+    }
+
+    let password = "";
+    for (let i = 0; i < length; i++) {
+        password += chars.charAt(Math.floor(Math.random() * chars.length));
+    }
+
+    document.getElementById("password").innerText = password;
+}
+
+function copyPassword() {
+    const text = document.getElementById("password").innerText;
+    navigator.clipboard.writeText(text);
+    alert("Hasło skopiowane!");
+}
+</script>
+
+</body>
+</html>
